@@ -11,3 +11,5 @@
 | 7 | Mixed model p-values are not used as the main result. | They are Wald z tests, which are slightly optimistic with few animals. |
 | 8 | Benjamini-Hochberg is used although time shares depend on each other. | It is the common choice for a behaviour panel. Its guarantee is for independent or positively dependent tests, and shares of one time budget can be negatively dependent, so the corrected p-values are exploratory. |
 | 9 | Every run stores input hashes and package versions. | A result can be traced to the exact files that produced it. |
+| 10 | Every animal needs one row per behaviour, with 0 if it was not shown. A missing row stops the run. | Without the zeros, only animals that show the behaviour are compared. |
+| 11 | An excluded ID that is not in the subjects table stops the run. | A typo would keep the animal in the analysis while the run record says it was excluded. |

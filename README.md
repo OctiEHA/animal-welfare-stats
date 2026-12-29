@@ -51,7 +51,7 @@ Results are written to `results/synthetic_two_groups/`.
 | `summary.md` | the main results in a few lines |
 | `data_flags.csv` | problems found by the quality control |
 | `repeated_*.csv` | tests between groups, over time, and the mixed model |
-| `behaviour.csv` | one row per behaviour, with p before and after correction |
+| `behaviour.csv` | one row per behaviour, with p before and after correction and the number of animals that show it |
 | `figure*.png`, `figure*.pdf` | figures that show every animal |
 | `run_info.json` | input hashes, package versions and exclusions |
 
@@ -71,11 +71,19 @@ after an event.
 |---|---|
 | `src/welfare_stats/data.py` | load tables, average replicates, normalise behaviour |
 | `src/welfare_stats/quality.py` | data quality checks |
+| `src/welfare_stats/behaviour.py` | checks and counts for coded behaviour |
 | `src/welfare_stats/inference.py` | tests, effect sizes, multiplicity correction |
 | `src/welfare_stats/models.py` | linear mixed model |
 | `src/welfare_stats/plots.py` | figures that show every animal |
 | `src/welfare_stats/report.py` | tables, summary and run record |
 | `src/welfare_stats/cli.py` | the order of the steps |
+
+## Behaviour checks
+
+The run stops if
+
+- an animal has no row for a behaviour (not shown is a row with 0), or
+- an excluded ID does not exist.
 
 ## Limits
 
@@ -89,16 +97,16 @@ after an event.
   data.
 - It does not process raw heart rate signals. It expects one value per window.
 
-Known problems:
-
-- An excluded ID with a typo is not detected.
-- Behaviour rows that are missing, negative or above 100 % of the time are not detected.
+Known problem: negative durations, and exclusive states that add up to more than 100 % of the time,
+are not detected yet.
 
 ## Authorship
 
 Octavio Emmanuel Hernández Alvarez.
 
 An AI assistant (Claude, Anthropic) wrote the first version of this package from analysis decisions
-made with me.
+made with me, and the specification and tests of the behaviour module. I wrote
+`src/welfare_stats/behaviour.py` and its connection to the pipeline with step-by-step guidance from
+Claude.
 
 MIT License.
