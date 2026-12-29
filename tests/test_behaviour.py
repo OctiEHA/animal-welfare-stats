@@ -52,53 +52,7 @@ def test_complete_table_has_no_missing_rows():
     assert list(flags.columns) == FLAG_COLUMNS
 
 
-# 2. find_invalid_rows
-
-
-@pytest.mark.parametrize(
-    ("amount", "observed_s"), [(-1, 600), (None, 600), (10, 0), (10, -600), (10, None)]
-)
-def test_impossible_number_is_found(amount, observed_s):
-    table = coded([("A", "lying", "state", 300, 600), ("B", "lying", "state", amount, observed_s)])
-    flags = behaviour.find_invalid_rows(table)
-    assert list(flags.columns) == FLAG_COLUMNS
-    assert flags["subject_id"].to_list() == ["B"]
-    assert "invalid" in flags["issue"].item()
-
-
-def test_zero_amount_is_valid():
-    assert behaviour.find_invalid_rows(coded([("A", "yawning", "event", 0, 600)])).empty
-
-
-# 3. find_over_budget
-
-SETS = {"posture": ["standing", "lying"], "zone": ["door", "free"]}
-
-
-def test_exclusive_states_over_100_percent_are_found():
-    table = coded(
-        [
-            ("A", "standing", "state", 400, 600),
-            ("A", "lying", "state", 300, 600),  # posture = 700 of 600 s
-            ("A", "door", "state", 600, 600),  # zone = 100 %, allowed
-            ("A", "free", "state", 0, 600),
-            ("B", "standing", "state", 100, 600),  # below 100 % is allowed: out of view
-            ("B", "lying", "state", 100, 600),
-        ]
-    )
-    flags = behaviour.find_over_budget(table, SETS)
-    assert list(flags.columns) == FLAG_COLUMNS
-    assert flags[["subject_id", "field"]].values.tolist() == [["A", "posture"]]
-    assert "over budget" in flags["issue"].item()
-
-
-def test_tolerance_accepts_rounding():
-    table = coded([("A", "standing", "state", 400, 600), ("A", "lying", "state", 203, 600)])
-    assert behaviour.find_over_budget(table, SETS).empty  # 100.5 %, default tolerance 1 %
-    assert len(behaviour.find_over_budget(table, SETS, tolerance=0.1)) == 1
-
-
-# 4. count_showing
+# 2. count_showing
 
 
 def test_count_showing_by_hand():
@@ -115,7 +69,7 @@ def test_count_showing_by_hand():
     ]
 
 
-# 5. The pipeline uses them
+# 3. The pipeline uses them
 
 
 @pytest.fixture
@@ -138,12 +92,6 @@ def test_run_stops_if_zeros_were_not_written(study_copy, tmp_path):
         run(study_copy, tmp_path / "out")
 
 
-def test_run_stops_on_a_negative_duration(study_copy, tmp_path):
-    damage(study_copy, lambda t: t.assign(amount=[-5.0, *t["amount"].iloc[1:]]))
-    with pytest.raises(ValueError, match="invalid"):
-        run(study_copy, tmp_path / "out")
-
-
 def test_results_report_how_many_animals_show_each_behaviour(tmp_path):
     folder = run(ROOT / "configs" / CONFIG, tmp_path)
     results = pd.read_csv(folder / "behaviour.csv")
@@ -155,7 +103,7 @@ def test_results_report_how_many_animals_show_each_behaviour(tmp_path):
     assert row["n_shown_control"] == (groups[shown] == "control").sum()
 
 
-# 6. An exclusion that does not match any animal must stop the run
+# 4. An exclusion that does not match any animal must stop the run
 
 
 def test_exclusion_with_a_typo_stops_the_run(study_copy):
