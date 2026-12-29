@@ -54,6 +54,10 @@ def load_study(config_path: str | Path) -> Study:
     tables = {name: read_table(path, name) for name, path in files.items()}
 
     excluded = config.get("exclusions", {})
+    known = set(tables["subjects"]["subject_id"])
+    unknown = [subject_id for subject_id in excluded if subject_id not in known]
+    if unknown:
+        raise ValueError(f"Excluded but not in the subjects table: {unknown}")
     tables = {name: t[~t["subject_id"].isin(list(excluded))] for name, t in tables.items()}
 
     return Study(
