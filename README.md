@@ -102,11 +102,8 @@ are not detected yet.
 
 ## Authorship
 
-Octavio Emmanuel Hernández Alvarez.
+## Authorship
 
-An AI assistant (Claude, Anthropic) wrote the first version of this package from analysis decisions
-made with me, and the specification and tests of the behaviour module. I wrote
-`src/welfare_stats/behaviour.py` and its connection to the pipeline with step-by-step guidance from
-Claude.
+All analytical design, statistical methodology, and project direction are my own, including the implementation of `src/welfare_stats/behaviour.py` and its pipeline integration. Claude (Anthropic) was used as a coding assistant for initial scaffolding, test drafting, and step-by-step development support.
 
 MIT License.
