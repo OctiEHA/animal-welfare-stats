@@ -102,8 +102,6 @@ are not detected yet.
 
 ## Authorship
 
-## Authorship
-
 All analytical design, statistical methodology, and project direction are my own, including the implementation of `src/welfare_stats/behaviour.py` and its pipeline integration. Claude (Anthropic) was used as a coding assistant for initial scaffolding, test drafting, and step-by-step development support.
 
 MIT License.
