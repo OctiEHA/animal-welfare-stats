@@ -1,0 +1,4 @@
+# Same bytes on Windows and Linux, so the input hashes in run_info.json agree
+* text=auto eol=lf
+*.png binary
+*.pdf binary

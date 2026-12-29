@@ -1,0 +1,27 @@
+# Two independent groups, repeated temperature and coded behaviour.
+# Generated data. The groups are only labels and do not describe a real condition.
+
+[study]
+name = "Synthetic two-group study"
+unit = "dog"
+synthetic = true
+
+[data]
+subjects = "../data/synthetic_two_groups/subjects.csv"
+repeated = "../data/synthetic_two_groups/repeated.csv"
+behaviour = "../data/synthetic_two_groups/behaviour.csv"
+
+[design]
+groups = ["control", "test"]         # reference group first
+timepoints = ["baseline", "1min", "2min", "3min"]  # baseline first
+
+[repeated]
+label = "Eye surface temperature (°C)"
+valid_range = [34.0, 41.0]
+max_replicate_spread = 0.5
+
+[analysis]
+alpha = 0.05
+
+[exclusions]
+# subject_id = "reason"

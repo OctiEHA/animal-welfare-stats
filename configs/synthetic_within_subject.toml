@@ -1,0 +1,26 @@
+# One group measured before, during and after an event with a wearable sensor.
+# Another design and another signal, analysed without changing the code.
+
+[study]
+name = "Synthetic within-subject study"
+unit = "dog"
+synthetic = true
+
+[data]
+subjects = "../data/synthetic_within_subject/subjects.csv"
+repeated = "../data/synthetic_within_subject/repeated.csv"
+
+[design]
+groups = ["all"]
+timepoints = ["baseline", "event", "recovery"]
+
+[repeated]
+label = "lnRMSSD (ln ms)"
+valid_range = [0.0, 7.0]
+max_replicate_spread = 1.0
+
+[analysis]
+alpha = 0.05
+
+[exclusions]
+D07 = "example of a documented exclusion"
