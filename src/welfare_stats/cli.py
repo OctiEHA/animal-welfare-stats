@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from . import inference, models, plots, quality, report
+from .behaviour import count_showing
 from .data import average_replicates, load_study, normalise_behaviour
 
 
@@ -41,7 +42,8 @@ def run(config_path: str | Path, output: str | Path) -> Path:
     if study.behaviour is not None and two_groups:
         behaviour = normalise_behaviour(study)
         results = inference.between_groups(behaviour, "behaviour", study.groups)
-        tables["behaviour"] = inference.adjust_fdr(results)
+        shown = count_showing(behaviour, study.groups)
+        tables["behaviour"] = inference.adjust_fdr(results).merge(shown, on="behaviour")
         plots.save_figure(
             plots.plot_behaviour(behaviour, study.groups), folder, "figure2_behaviour"
         )

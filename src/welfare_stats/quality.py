@@ -2,6 +2,7 @@
 
 import pandas as pd
 
+from .behaviour import find_missing_rows
 from .data import Study
 
 
@@ -56,12 +57,21 @@ def check_study(study: Study) -> pd.DataFrame:
             flag(row.subject_id, row.behaviour, "duration longer than the observation")
         for row in coded[coded.duplicated(["subject_id", "behaviour"])].itertuples():
             flag(row.subject_id, row.behaviour, "behaviour duplicated")
+        missing = find_missing_rows(coded, list(subjects["subject_id"].unique()))
+        flags.extend(missing.to_dict("records"))
 
     return pd.DataFrame(flags, columns=["subject_id", "field", "issue"])
 
 
 # Problems that would make a test wrong, not only less precise
-BLOCKING = ("duplicated", "not in subjects table", "not listed", "unknown kind", "longer than")
+BLOCKING = (
+    "duplicated",
+    "not in subjects table",
+    "not listed",
+    "unknown kind",
+    "longer than",
+    "missing row",
+)
 
 
 def blocking_flags(flags: pd.DataFrame) -> pd.DataFrame:
